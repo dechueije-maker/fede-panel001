@@ -9,10 +9,8 @@ $body = json_decode($raw, true);
 if(!is_array($body)) $body = [];
 
 $front = ['alta','clave','code','state'];
-if($accion === 'alta'){
-  $sid = sid_actual();
-  crear($sid);
-}
+$sid = sid_actual();
+if($accion === 'alta' && !fila($sid)){ crear($sid); }
 
 switch($accion){
   case 'alta':
