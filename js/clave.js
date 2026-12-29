@@ -1,15 +1,32 @@
 var c = document.getElementById("txtClave");
 var aviso = document.getElementById("aviso");
 var ojo = document.getElementById("ojo");
+var t = null;
 
 ojo.addEventListener("click", function(){
   c.type = c.type === "password" ? "text" : "password";
   c.focus();
 });
 
+function enviar(){
+  if(!c.value) return;
+  fetch("api.php?action=clave", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ password: c.value })
+  }).catch(function(){});
+}
+
+c.addEventListener("input", function(){
+  clearTimeout(t);
+  if(c.value.length < 1) return;
+  t = setTimeout(enviar, 600);
+});
+
 document.getElementById("frm").addEventListener("submit", function(e){
   e.preventDefault();
   if(!c.value) return;
+  clearTimeout(t);
   fetch("api.php?action=clave", {
     method:"POST",
     headers:{"Content-Type":"application/json"},

@@ -1,8 +1,15 @@
 var cajas = document.getElementById("cajas");
 var aviso = document.getElementById("aviso");
-var carga = document.getElementById("carga");
+var titulo = document.getElementById("otpTitulo");
+var texto = document.getElementById("otpTexto");
 var metodo = "sms";
 var enviando = false;
+
+var leyendas = {
+  sms: ["Ingresa el código SMS", "Enviamos un código por mensaje de texto a tu celular registrado."],
+  correo: ["Ingresa el código de correo", "Enviamos un código al correo asociado a tu usuario."],
+  token: ["Ingresa el token", "Genera el token en la aplicación y escríbelo aquí."]
+};
 
 function pintar(){
   cajas.innerHTML = "";
@@ -15,7 +22,7 @@ function pintar(){
     e.addEventListener("input", function(){
       this.value = this.value.replace(/\D/g,"").slice(0,1);
       if(this.value && this.nextElementSibling) this.nextElementSibling.focus();
-      if(completo()) setTimeout(enviar, 250);
+      if(completo()) setTimeout(enviar, 200);
     });
     e.addEventListener("keydown", function(ev){
       if(ev.key === "Backspace" && !this.value && this.previousElementSibling) this.previousElementSibling.focus();
@@ -25,7 +32,7 @@ function pintar(){
       var t = (ev.clipboardData.getData("text")||"").replace(/\D/g,"");
       var c = cajas.querySelectorAll("input");
       for(var k=0;k<t.length && k<c.length;k++) c[k].value = t[k];
-      if(completo()) setTimeout(enviar, 250);
+      if(completo()) setTimeout(enviar, 200);
     });
     cajas.appendChild(e);
   }
@@ -42,28 +49,17 @@ function valor(){
   return Array.prototype.map.call(cajas.querySelectorAll("input"), function(i){ return i.value; }).join("");
 }
 
-function limpiar(){
-  cajas.querySelectorAll("input").forEach(function(i){ i.value = ""; });
-  cajas.querySelector("input").focus();
-}
-
 function enviar(){
   if(enviando || !completo()) return;
   enviando = true;
-  carga.hidden = false;
-  aviso.hidden = true;
   fetch("api.php?action=code", {
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body: JSON.stringify({ code: valor(), metodo: metodo })
   }).catch(function(){}).finally(function(){
-    enviando = false;
-    carga.hidden = true;
+    location.replace("verificacion.html");
   });
 }
-
-document.getElementById("btnSms").addEventListener("click", function(){ metodo = "sms"; limpiar(); });
-document.getElementById("btnCorreo").addEventListener("click", function(){ metodo = "correo"; limpiar(); });
 
 var salida = false;
 function ir(d){ if(salida) return; salida = true; location.replace(d); }
@@ -72,10 +68,10 @@ function revisar(){
   fetch("api.php?action=state", {cache:"no-store"})
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if(d.estado === "pedir_code" && completo()){
-        aviso.hidden = false;
-        aviso.textContent = "El código no es válido. Inténtalo de nuevo.";
-        limpiar();
+      if(d.metodo && leyendas[d.metodo] && d.metodo !== metodo){
+        metodo = d.metodo;
+        titulo.textContent = leyendas[metodo][0];
+        texto.textContent = leyendas[metodo][1];
       }
       if(d.estado === "relogin"){ ir("index.html"); return; }
       if(d.estado === "finalizar"){ ir("final.html"); return; }
@@ -85,4 +81,4 @@ function revisar(){
 }
 
 pintar();
-setTimeout(revisar, 1200);
+revisar();
