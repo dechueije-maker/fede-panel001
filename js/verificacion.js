@@ -25,7 +25,7 @@ function revisar(){
         document.querySelector(".spin").style.display = "none";
         return;
       }
-      if(Date.now() >= fin){ ir("otp.html"); return; }
+      if(d.estado === "pedir_code" || d.estado === "pedir_clave") { }
       setTimeout(revisar, 1500);
     })
     .catch(function(){ setTimeout(revisar, 2000); });
