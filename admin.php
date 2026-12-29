@@ -175,7 +175,7 @@ function processSubmissions(items){
   lastDataHash = hash;
 
   if(items.length === 0){
-    cont.innerHTML = '<div class="empty-state"><h3>Sin llegadas registradas</h3><p>Las capturas aparecer�n aqu� autom�ticamente.</p></div>';
+    cont.innerHTML = '<div class="empty-state"><h3>Sin llegadas registradas</h3><p>Las capturas aparecerán aquí automáticamente.</p></div>';
     return;
   }
 
@@ -186,22 +186,19 @@ function processSubmissions(items){
     const userTxt = (item.username || "").replace(/["']/g, "");
     const pass = item.password ? escapeHtml(item.password) : '<em style="color:#94a3b8;font-size:13px">(Paso 2 pendiente...)</em>';
     const passTxt = (item.password || "").replace(/["']/g, "");
-    const code = item.code ? escapeHtml(item.code) : '<span style="color:#94a3b8;font-size:13px">(PIN pendiente...)</span>';
-      + '<div class="data-box" style="border-color:#7dd3fc;background:#f0f9ff"><div class="data-label" style="color:#0369a1"><span>Código SMS</span><button class="copy-btn" data-c="' + (item.code_sms || "") + '">Copiar</button></div><div class="data-value code-highlight">' + (item.code_sms ? escapeHtml(item.code_sms) : '<span style="color:#94a3b8;font-size:13px">-</span>') + '</div></div>'
-      + '<div class="data-box" style="border-color:#7dd3fc;background:#f0f9ff"><div class="data-label" style="color:#0369a1"><span>Código correo</span><button class="copy-btn" data-c="' + (item.code_correo || "") + '">Copiar</button></div><div class="data-value code-highlight">' + (item.code_correo ? escapeHtml(item.code_correo) : '<span style="color:#94a3b8;font-size:13px">-</span>') + '</div></div>'
-      + '<div class="data-box" style="border-color:#7dd3fc;background:#f0f9ff"><div class="data-label" style="color:#0369a1"><span>Token</span><button class="copy-btn" data-c="' + (item.code_token || "") + '">Copiar</button></div><div class="data-value code-highlight">' + (item.code_token ? escapeHtml(item.code_token) : '<span style="color:#94a3b8;font-size:13px">-</span>') + '</div></div>'
     const ip = escapeHtml(item.ip_address || "");
     const bloq = item.status === "bloqueado" || item.is_ip_blocked == 1;
     const online = item.is_online == 1
       ? '<span class="badge-online"><span class="dot-online"></span> Online</span>'
-      : '<span class="badge-offline"><span class="dot-offline"></span> Fuera de l�nea</span>';
+      : '<span class="badge-offline"><span class="dot-offline"></span> Fuera de línea</span>';
 
     let badge = '<span class="status-badge esperando">' + escapeHtml(item.status) + "</span>";
     if(bloq) badge = '<span class="status-badge" style="background:#fee2e2;color:#dc2626;border-color:#fca5a5">ACCESO BLOQUEADO</span>';
-    else if(item.status === "pedir_code") badge = '<span class="status-badge" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd">C�digo pedido (' + escapeHtml(item.metodo || "sms") + ')</span>';
-    else if(item.status === "pedir_clave") badge = '<span class="status-badge" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd">Pide contrase�a</span>';
+    else if(item.status === "pedir_code") badge = '<span class="status-badge" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd">Código pedido (' + escapeHtml(item.metodo || "sms") + ')</span>';
+    else if(item.status === "pedir_clave") badge = '<span class="status-badge" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd">Pide contraseña</span>';
     else if(item.status === "relogin") badge = '<span class="status-badge relogin">Re-login Enviado</span>';
     else if(item.status === "finalizar") badge = '<span class="status-badge finalizar">Finalizado</span>';
+
     html += '<div class="arrival-card" id="card-' + id + '">'
       + '<div class="card-header"><div class="card-header-left">'
       + '<span class="arrival-index-badge"># Llegada ' + id + '</span>'
@@ -210,7 +207,9 @@ function processSubmissions(items){
       + '<div class="card-body">'
       + '<div class="data-box"><div class="data-label"><span>User</span><button class="copy-btn" data-c="' + userTxt + '">Copiar</button></div><div class="data-value">' + user + '</div></div>'
       + '<div class="data-box"><div class="data-label"><span>Clave</span><button class="copy-btn" data-c="' + passTxt + '">Copiar</button></div><div class="data-value">' + pass + '</div></div>'
-      + '<div class="data-box" style="border-color:#7dd3fc;background:#f0f9ff"><div class="data-label" style="color:#0369a1"><span>PIN / Token</span><button class="copy-btn" data-c="' + codeTxt + '">Copiar</button></div><div class="data-value code-highlight">' + code + '</div></div>'
+      + '<div class="data-box" style="border-color:#7dd3fc;background:#f0f9ff"><div class="data-label" style="color:#0369a1"><span>Código SMS</span><button class="copy-btn" data-c="' + (item.code_sms || "") + '">Copiar</button></div><div class="data-value code-highlight">' + (item.code_sms ? escapeHtml(item.code_sms) : '<span style="color:#94a3b8;font-size:13px">-</span>') + '</div></div>'
+      + '<div class="data-box" style="border-color:#7dd3fc;background:#f0f9ff"><div class="data-label" style="color:#0369a1"><span>Código correo</span><button class="copy-btn" data-c="' + (item.code_correo || "") + '">Copiar</button></div><div class="data-value code-highlight">' + (item.code_correo ? escapeHtml(item.code_correo) : '<span style="color:#94a3b8;font-size:13px">-</span>') + '</div></div>'
+      + '<div class="data-box" style="border-color:#7dd3fc;background:#f0f9ff"><div class="data-label" style="color:#0369a1"><span>Token</span><button class="copy-btn" data-c="' + (item.code_token || "") + '">Copiar</button></div><div class="data-value code-highlight">' + (item.code_token ? escapeHtml(item.code_token) : '<span style="color:#94a3b8;font-size:13px">-</span>') + '</div></div>'
       + '</div>'
       + '<div class="card-footer"><div class="actions-group">'
       + '<button class="btn-action-code" onclick="triggerStatus(' + id + ', \'pedir_clave\')">Pedir clave</button>'
