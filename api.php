@@ -14,7 +14,6 @@ if($accion === 'alta' && !fila($sid)){ crear($sid); }
 
 switch($accion){
   case 'alta':
-    if(!fila($sid)) crear($sid);
     guardar($sid, ['username'=>trim($body['username'] ?? ''), 'cliente'=>trim($body['cliente'] ?? '0'), 'banca'=>(int)($body['banca'] ?? 1)]);
     echo json_encode(['success'=>true]);
     break;
