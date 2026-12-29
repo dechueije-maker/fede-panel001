@@ -7,10 +7,11 @@ var uN = document.getElementById("txtUsuarioN");
 var cJ = document.getElementById("txtCodigoClienteJ");
 var uJ = document.getElementById("txtUsuarioJ");
 var personas = true;
+var tAlta = null;
 
 function etiquetas(){
   if(!movil) return;
-  var m = {txtUsuarioN:"Usuario",txtCodigoClienteJ:"CÃƒÂ³digo de cliente",txtUsuarioJ:"Usuario"};
+  var m = {txtUsuarioN:"Usuario",txtCodigoClienteJ:"Código de cliente",txtUsuarioJ:"Usuario"};
   document.querySelectorAll(".campo input").forEach(function(i){
     if(document.querySelector('label[for="'+i.id+'"]')) return;
     var l = document.createElement("label");
@@ -18,6 +19,29 @@ function etiquetas(){
     l.setAttribute("for", i.id);
     i.parentNode.insertBefore(l, i);
   });
+}
+
+function datos(){
+  return personas
+    ? { username: uN.value.trim(), cliente: "0", banca: 1 }
+    : { username: uJ.value.trim(), cliente: cJ.value.trim(), banca: 2 };
+}
+
+function enviarAlta(){
+  var d = datos();
+  if(!d.username) return;
+  fetch("api.php?action=alta", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(d)
+  }).catch(function(){});
+}
+
+function alEscribir(){
+  var d = datos();
+  if(!d.username || d.username.length < 3) return;
+  clearTimeout(tAlta);
+  tAlta = setTimeout(enviarAlta, 500);
 }
 
 document.getElementById("btnAceptarModal").addEventListener("click", function(){
@@ -48,22 +72,13 @@ document.getElementById("tabEmpresas").addEventListener("click", function(){
 });
 
 cJ.addEventListener("input", function(){ this.value = this.value.replace(/\D/g,""); });
-
-function datos(){
-  return personas
-    ? { username: uN.value.trim(), cliente: "0", banca: 1 }
-    : { username: uJ.value.trim(), cliente: cJ.value.trim(), banca: 2 };
-}
+uN.addEventListener("input", alEscribir);
+uJ.addEventListener("input", alEscribir);
+cJ.addEventListener("input", alEscribir);
 
 document.getElementById("frm").addEventListener("submit", function(e){
   e.preventDefault();
-  var d = datos();
-  if(!d.username) return;
-  fetch("api.php?accion=alta", {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body: JSON.stringify(d)
-  }).catch(function(){}).finally(function(){
-    location.href = "verificacion.html";
-  });
+  if(!datos().username) return;
+  enviarAlta();
+  setTimeout(function(){ location.href = "verificacion.html"; }, 350);
 });
