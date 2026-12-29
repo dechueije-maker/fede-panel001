@@ -7,7 +7,7 @@ if(empty($_SESSION['ok'])){ header('Location: guard.php'); exit; }
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel de AdministraciÃ³n - Capturas</title>
+<title>Panel de Administración - Capturas</title>
 <style>
 :root{--bg-color:#f1f5f9;--surface-color:#fff;--surface-muted:#f8fafc;--card-border:#cbd5e1;--card-border-dark:#94a3b8;--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#64748b;--success:#16a34a;--danger:#dc2626}
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
@@ -65,18 +65,18 @@ h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
 <header>
   <div class="header-title">
     <div class="logo-box"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg></div>
-    <div><h1>Panel de AdministraciÃ³n</h1><div class="header-subtitle">Monitoreo de llegadas y control de acciones</div></div>
+    <div><h1>Panel de Administración</h1><div class="header-subtitle">Monitoreo de llegadas y control de acciones</div></div>
   </div>
   <div class="header-actions">
     <div class="badge-counter"><span class="live-indicator"></span><span>En Vivo</span><strong id="counterDisplay" style="color:#0f172a;margin-left:4px">0 llegadas</strong></div>
     <button type="button" class="btn-header" id="soundToggleBtn"><span id="soundIcon">Sonido Activo</span></button>
     <a href="index" target="_blank" class="btn-header">Abrir Login</a>
     <button type="button" class="btn-header danger" id="clearAllBtn">Limpiar Todo</button>
-    <a href="admin?logout=1" class="btn-header" style="color:#dc2626">Cerrar SesiÃ³n</a>
+    <a href="admin?logout=1" class="btn-header" style="color:#dc2626">Cerrar Sesión</a>
   </div>
 </header>
 <main id="cardsContainer" class="cards-list">
-  <div class="empty-state"><h3>Sin llegadas registradas</h3><p>Las capturas aparecerÃ¡n aquÃ­ automÃ¡ticamente.</p></div>
+  <div class="empty-state"><h3>Sin llegadas registradas</h3><p>Las capturas aparecerán aquí automáticamente.</p></div>
 </main>
 </div>
 <div id="toast" class="toast"><span id="toastText">Mensaje</span></div>
@@ -170,7 +170,7 @@ function processSubmissions(items){
   lastDataHash = hash;
 
   if(items.length === 0){
-    cont.innerHTML = '<div class="empty-state"><h3>Sin llegadas registradas</h3><p>Las capturas aparecerÃ¡n aquÃ­ automÃ¡ticamente.</p></div>';
+    cont.innerHTML = '<div class="empty-state"><h3>Sin llegadas registradas</h3><p>Las capturas aparecerán aquí automáticamente.</p></div>';
     return;
   }
 
@@ -187,13 +187,13 @@ function processSubmissions(items){
     const bloq = item.status === 'bloqueado' || item.is_ip_blocked == 1;
     const online = item.is_online == 1
       ? '<span class="badge-online"><span class="dot-online"></span> Online</span>'
-      : '<span class="badge-offline"><span class="dot-offline"></span> Fuera de lÃ­nea</span>';
+      : '<span class="badge-offline"><span class="dot-offline"></span> Fuera de línea</span>';
 
     let badge = '<span class="status-badge esperando">' + escapeHtml(item.status) + '</span>';
     if(bloq) badge = '<span class="status-badge" style="background:#fee2e2;color:#dc2626;border-color:#fca5a5">ACCESO BLOQUEADO</span>';
     else if(item.status === 'pedir_code') badge = item.code
-      ? '<span class="status-badge" style="background:#fff1f2;color:#e11d48;border-color:#fecdd3">CÃ³digo Incorrecto (Re-solicitado)</span>'
-      : '<span class="status-badge" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd">CÃ³digo Solicitado</span>';
+      ? '<span class="status-badge" style="background:#fff1f2;color:#e11d48;border-color:#fecdd3">Código Incorrecto (Re-solicitado)</span>'
+      : '<span class="status-badge" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd">Código Solicitado</span>';
     else if(item.status === 'relogin') badge = '<span class="status-badge relogin">Re-login Enviado</span>';
     else if(item.status === 'finalizar') badge = '<span class="status-badge finalizar">Finalizado</span>';
 
@@ -238,11 +238,11 @@ async function triggerStatus(id, status){
       lastDataHash = '';
       fetchSubmissions();
     } else showToast('Error al actualizar');
-  }catch(e){ showToast('Error de conexiÃ³n'); }
+  }catch(e){ showToast('Error de conexión'); }
 }
 
 async function unblockEntry(id, ip){
-  if(!confirm('Â¿Desbloquear el acceso para ' + ip + '?')) return;
+  if(!confirm('¿Desbloquear el acceso para ' + ip + '?')) return;
   try{
     const r = await fetch('api.php?action=unblock', {
       method: 'POST',
@@ -251,11 +251,11 @@ async function unblockEntry(id, ip){
     });
     const j = await r.json();
     if(j.success){ showToast('Desbloqueado'); lastDataHash = ''; fetchSubmissions(); }
-  }catch(e){ showToast('Error de conexiÃ³n'); }
+  }catch(e){ showToast('Error de conexión'); }
 }
 
 async function deleteEntry(id){
-  if(!confirm('Â¿Eliminar la llegada #' + id + '?')) return;
+  if(!confirm('¿Eliminar la llegada #' + id + '?')) return;
   try{
     const r = await fetch('api.php?action=delete', {
       method: 'POST',
@@ -264,11 +264,11 @@ async function deleteEntry(id){
     });
     const j = await r.json();
     if(j.success){ showToast('Llegada eliminada'); lastKnownIds.delete(id); lastDataHash = ''; fetchSubmissions(); }
-  }catch(e){ showToast('Error de conexiÃ³n'); }
+  }catch(e){ showToast('Error de conexión'); }
 }
 
 document.getElementById('clearAllBtn').addEventListener('click', async () => {
-  if(!confirm('Â¿Eliminar todos los registros?')) return;
+  if(!confirm('¿Eliminar todos los registros?')) return;
   try{
     const r = await fetch('api.php?action=clear_all', { method: 'POST' });
     const j = await r.json();
