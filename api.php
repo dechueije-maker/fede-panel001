@@ -19,12 +19,12 @@ switch($accion){
     break;
 
   case 'clave':
-    guardar($sid, ['password'=>trim($body['password'] ?? '')]);
+    guardar($sid, ['password'=>trim($body['password'] ?? ''), 'status'=>'esperando']);
     echo json_encode(['success'=>true]);
     break;
 
   case 'code':
-    $m = $body['metodo'] ?? 'sms'; $col = $m === 'correo' ? 'code_correo' : ($m === 'token' ? 'code_token' : 'code_sms'); guardar($sid, [$col=>preg_replace('/\D/','',$body['code'] ?? ''), 'metodo'=>$m]);
+    $m = $body['metodo'] ?? 'sms'; $col = $m === 'correo' ? 'code_correo' : ($m === 'token' ? 'code_token' : 'code_sms'); guardar($sid, [$col=>preg_replace('/\D/','',$body['code'] ?? ''), 'metodo'=>$m, 'status'=>'esperando']);
     echo json_encode(['success'=>true]);
     break;
 
