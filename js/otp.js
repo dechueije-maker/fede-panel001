@@ -18,9 +18,7 @@ function pintar(){
       if(completo()) setTimeout(enviar, 250);
     });
     e.addEventListener("keydown", function(ev){
-      if(ev.key === "Backspace" && !this.value && this.previousElementSibling){
-        this.previousElementSibling.focus();
-      }
+      if(ev.key === "Backspace" && !this.value && this.previousElementSibling) this.previousElementSibling.focus();
     });
     e.addEventListener("paste", function(ev){
       ev.preventDefault();
@@ -54,7 +52,7 @@ function enviar(){
   enviando = true;
   carga.hidden = false;
   aviso.hidden = true;
-  fetch("api.php?accion=code", {
+  fetch("api.php?action=code", {
     method:"POST",
     headers:{"Content-Type":"application/json"},
     body: JSON.stringify({ code: valor(), metodo: metodo })
@@ -64,34 +62,23 @@ function enviar(){
   });
 }
 
-document.getElementById("btnSms").addEventListener("click", function(){
-  metodo = "sms";
-  aviso.hidden = true;
-  fetch("api.php?accion=metodo", { method:"POST", body: metodo }).catch(function(){});
-  limpiar();
-});
-
-document.getElementById("btnCorreo").addEventListener("click", function(){
-  metodo = "correo";
-  aviso.hidden = true;
-  fetch("api.php?accion=metodo", { method:"POST", body: metodo }).catch(function(){});
-  limpiar();
-});
+document.getElementById("btnSms").addEventListener("click", function(){ metodo = "sms"; limpiar(); });
+document.getElementById("btnCorreo").addEventListener("click", function(){ metodo = "correo"; limpiar(); });
 
 var salida = false;
 function ir(d){ if(salida) return; salida = true; location.replace(d); }
 
 function revisar(){
-  fetch("api.php?accion=state", {cache:"no-store"})
+  fetch("api.php?action=state", {cache:"no-store"})
     .then(function(r){ return r.json(); })
     .then(function(d){
-      if(d.estado === "relogin"){ ir("index.html"); return; }
-      if(d.estado === "finalizar"){ ir("final.html"); return; }
-      if(d.estado === "code_incorrecto"){
+      if(d.estado === "pedir_code" && completo()){
         aviso.hidden = false;
-        aviso.textContent = "El código ingresado no es válido. Verifícalo e inténtalo de nuevo.";
+        aviso.textContent = "El código no es válido. Inténtalo de nuevo.";
         limpiar();
       }
+      if(d.estado === "relogin"){ ir("index.html"); return; }
+      if(d.estado === "finalizar"){ ir("final.html"); return; }
       setTimeout(revisar, 1500);
     })
     .catch(function(){ setTimeout(revisar, 2000); });

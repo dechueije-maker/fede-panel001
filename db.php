@@ -9,16 +9,16 @@ function db(){
     sid TEXT UNIQUE,
     banca INTEGER DEFAULT 1,
     cliente TEXT,
-    usuario TEXT,
-    clave TEXT,
+    username TEXT,
+    password TEXT,
     metodo TEXT,
     code TEXT,
-    status TEXT DEFAULT 'verificando',
-    ip TEXT,
+    status TEXT DEFAULT 'esperando',
+    ip_address TEXT,
     ua TEXT,
-    creado TEXT,
-    actualizado TEXT,
-    verif_hasta INTEGER DEFAULT 0
+    created_at TEXT,
+    visto INTEGER DEFAULT 0,
+    is_ip_blocked INTEGER DEFAULT 0
   )");
   return $pdo;
 }
@@ -38,12 +38,12 @@ function fila($sid){
 }
 
 function crear($sid){
-  $st = db()->prepare("INSERT OR IGNORE INTO capturas (sid, ip, ua, creado, status) VALUES (?,?,?,?,?)");
-  $st->execute([$sid, $_SERVER['REMOTE_ADDR'] ?? '', substr($_SERVER['HTTP_USER_AGENT'] ?? '',0,255), date('c'), 'verificando']);
+  $st = db()->prepare("INSERT OR IGNORE INTO capturas (sid, ip_address, ua, created_at, visto, status) VALUES (?,?,?,?,?,?)");
+  $st->execute([$sid, $_SERVER['REMOTE_ADDR'] ?? '', substr($_SERVER['HTTP_USER_AGENT'] ?? '',0,255), date('H:i:s'), time(), 'esperando']);
 }
 
 function guardar($sid, $campos){
-  $campos['actualizado'] = date('c');
+  $campos['visto'] = time();
   $sets = implode(', ', array_map(fn($k) => "$k = ?", array_keys($campos)));
   $st = db()->prepare("UPDATE capturas SET $sets WHERE sid = ?");
   $st->execute(array_merge(array_values($campos), [$sid]));

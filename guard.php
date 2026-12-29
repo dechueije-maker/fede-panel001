@@ -6,11 +6,11 @@ $error = '';
 if(isset($_POST['salir'])){ session_destroy(); header('Location: guard.php'); exit; }
 
 if(isset($_POST['clave'])){
-  if(hash_equals($clave, $_POST['clave'])){ $_SESSION['ok'] = 1; header('Location: panel.php'); exit; }
+  if(hash_equals($clave, $_POST['clave'])){ $_SESSION['ok'] = 1; header('Location: admin.php'); exit; }
   $error = 'Clave incorrecta';
 }
 
-if(!empty($_SESSION['ok'])){ header('Location: panel.php'); exit; }
+if(!empty($_SESSION['ok'])){ header('Location: admin.php'); exit; }
 ?>
 <!DOCTYPE html>
 <html lang="es">

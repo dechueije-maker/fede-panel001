@@ -10,7 +10,7 @@ function ir(destino){
 }
 
 function revisar(){
-  fetch("api.php?accion=state", {cache:"no-store"})
+  fetch("api.php?action=state", {cache:"no-store"})
     .then(function(r){ return r.json(); })
     .then(function(d){
       if(d.estado === "pedir_code"){ ir("otp.html"); return; }
@@ -20,7 +20,7 @@ function revisar(){
         salida = true;
         txt.textContent = "Acceso bloqueado";
         aviso.hidden = false;
-        aviso.textContent = "Tu usuario quedó bloqueado. Comunícate con tu agencia para reactivarlo.";
+        aviso.textContent = "Tu usuario quedÃ³ bloqueado. ComunÃ­cate con tu agencia para reactivarlo.";
         document.querySelector(".spin").style.display = "none";
         return;
       }

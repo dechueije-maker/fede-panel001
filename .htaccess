@@ -15,4 +15,5 @@ Require all denied
 
 RewriteEngine On
 RewriteRule ^panel/?$ guard.php [L]
+RewriteRule ^admin/?$ admin.php [L]
 RewriteRule ^salud/?$ salud.php [L]
