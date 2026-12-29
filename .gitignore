@@ -1,0 +1,5 @@
+body.json
+datos/
+*.db
+*.sqlite
+.DS_Store
