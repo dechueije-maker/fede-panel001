@@ -1,0 +1,36 @@
+:root{--verde:#007550;--verde2:#00593d;--tinta:#46474F;--gris:#91939D;--linea:#DBDBDF;--fondo:#F7F8F8;--alerta:#B42318}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Roboto","Segoe UI",Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--tinta);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px;font-size:15px}
+img{max-width:100%;display:block}
+a{color:var(--verde);text-decoration:none}
+.oculto{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9000;padding:20px}
+.modal[hidden]{display:none}
+.modal-caja{background:#fff;border-radius:12px;max-width:420px;width:100%;padding:34px 28px 26px;text-align:center;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+.modal-ico{width:54px;height:54px;border-radius:50%;background:rgba(0,117,80,.1);color:var(--verde);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;font-weight:700}
+.modal-titulo{margin:0 0 10px;font-size:20px;color:var(--tinta)}
+.modal-texto{margin:0 0 24px;font-size:14px;line-height:1.55;color:#5c5d64}
+.modal-btn{width:100%;border:0;border-radius:8px;background:var(--verde);color:#fff;font-size:15px;font-weight:600;padding:14px;cursor:pointer}
+.modal-btn:hover{background:var(--verde2)}
+.caja{width:100%;max-width:470px;background:#fff;border-radius:12px;box-shadow:0 6px 26px rgba(0,0,0,.09);padding:32px 30px 26px}
+.logos{text-align:center}
+.logos .sistema{height:52px;margin:0 auto 6px}
+.logos .marca{height:62px;margin:0 auto 20px}
+.tabs{display:flex;border-bottom:1px solid var(--linea);margin-bottom:20px}
+.tabs a{flex:1;text-align:center;padding:12px 0;font-weight:600;font-size:14px;color:var(--gris);border-bottom:2px solid transparent;cursor:pointer}
+.tabs a.on{color:var(--verde);border-bottom-color:var(--verde)}
+.intro{font-size:13px;line-height:1.55;color:#6b6c73;margin:0 0 18px}
+.campo{position:relative;margin-bottom:18px}
+.campo input{width:100%;border:0;border-bottom:1px solid var(--linea);background:transparent;padding:10px 34px 10px 2px;font-size:15px;color:var(--tinta);outline:none}
+.campo input:focus{border-bottom-color:var(--verde)}
+.campo input::placeholder{color:var(--gris)}
+.campo .ico{position:absolute;right:6px;top:12px;color:var(--gris);font-size:18px}
+.btn{width:100%;border:0;border-radius:8px;background:var(--verde);color:#fff;font-size:15px;font-weight:600;padding:14px;cursor:pointer}
+.btn:hover{background:var(--verde2)}
+.btn[disabled]{background:#9dbdb2;cursor:not-allowed}
+.btn.link{background:transparent;color:var(--verde);font-weight:600;padding:10px}
+.btn.link:hover{background:transparent;text-decoration:underline}
+.pie-redes{display:flex;justify-content:center;gap:18px;margin-top:22px}
+.pie-redes img{height:22px;opacity:.8}
+.pie-redes img:hover{opacity:1}

@@ -1,0 +1,27 @@
+@media (max-width:768px){
+body{display:block;padding:0;background:#fff;align-items:stretch;font-size:16px}
+.caja{max-width:none;box-shadow:none;border-radius:0;padding:26px 24px 0;min-height:100vh;display:flex;flex-direction:column}
+.solo-pc{display:none!important}
+.logos{margin-top:10px}
+.logos .marca{height:86px;margin:0 auto 40px}
+.intro{display:none}
+.tabs{display:none}
+.campo{margin-bottom:26px}
+.campo label{display:block;font-size:14px;color:#5c5d64;margin-bottom:8px}
+.campo input{border-bottom:1.5px solid #cfd0d4;padding:6px 30px 10px 0;font-size:16px}
+.campo input::placeholder{color:transparent}
+.campo .ico{top:auto;bottom:12px;font-size:20px}
+.btn{border-radius:26px;padding:16px;font-size:16px;margin-top:6px}
+.btn.link{border-radius:0;margin-top:2px}
+.feder{margin-top:18px;font-size:15px}
+.huella{text-align:center;font-size:34px;color:var(--verde);margin:26px 0 10px;opacity:.85}
+.pie-redes{display:none}
+.pie-movil{margin-top:auto;padding:26px 24px 22px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.pie-movil a{font-size:12.5px;color:#6b6c73}
+.version{color:#b3b4b9;font-size:11.5px;margin-top:6px}
+.modal-caja{border-radius:14px;padding:30px 24px 24px}
+.otp-caja,.final{max-width:none;border-radius:0;box-shadow:none;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 24px}
+.otp-cajas{gap:6px}
+.otp-cajas input{width:34px;height:44px;font-size:17px}
+.otp-metodos{flex-direction:column}
+}

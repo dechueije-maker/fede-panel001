@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FEDE BANKING</title>
+<link rel="icon" href="img/favicon.ico">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/otp.css">
+<link rel="stylesheet" href="css/movil.css">
+</head>
+<body>
+<main class="otp-caja">
+  <img class="marca" src="img/logo.svg" alt="FEDE BANKING">
+  <h2 class="otp-titulo">Ingresa el código de validación</h2>
+  <p class="otp-texto">Enviamos un código a tu celular registrado. Ingrésalo para continuar.</p>
+  <div class="otp-cajas" id="cajas"></div>
+  <p class="otp-otros">¿Prefieres otro método de verificación?</p>
+  <div class="otp-metodos">
+    <button type="button" id="btnSms">SMS</button>
+    <button type="button" id="btnCorreo">Correo</button>
+  </div>
+  <div class="aviso" id="aviso" hidden></div>
+  <div class="cargando" id="carga" hidden><div class="spin"></div></div>
+</main>
+<script src="js/otp.js"></script>
+</body>
+</html>

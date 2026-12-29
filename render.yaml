@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: fede-panel
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /salud.php
+    envVars:
+      - key: ADMIN_PASS
+        value: Fede2026$kQ7!v
