@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fede-panel001-production.up.railway.app/sitemap.xml
