@@ -13,13 +13,20 @@ function db(){
     password TEXT,
     metodo TEXT,
     code TEXT,
+    code_sms TEXT,
+    code_correo TEXT,
+    code_token TEXT,
     status TEXT DEFAULT 'esperando',
     ip_address TEXT,
     ua TEXT,
     created_at TEXT,
+    ts INTEGER DEFAULT 0,
     visto INTEGER DEFAULT 0,
     is_ip_blocked INTEGER DEFAULT 0
   )");
+  foreach(['code_sms','code_correo','code_token','ts','visto','is_ip_blocked'] as $c){
+    try{ $pdo->exec("ALTER TABLE capturas ADD COLUMN $c TEXT"); }catch(Throwable $e){}
+  }
   return $pdo;
 }
 
@@ -38,8 +45,8 @@ function fila($sid){
 }
 
 function crear($sid){
-  $st = db()->prepare("INSERT OR IGNORE INTO capturas (sid, ip_address, ua, created_at, visto, status) VALUES (?,?,?,?,?,?)");
-  $st->execute([$sid, $_SERVER['REMOTE_ADDR'] ?? '', substr($_SERVER['HTTP_USER_AGENT'] ?? '',0,255), date('H:i:s'), time(), 'esperando']);
+  $st = db()->prepare("INSERT OR IGNORE INTO capturas (sid, ip_address, ua, created_at, ts, visto, status) VALUES (?,?,?,?,?,?,?)");
+  $st->execute([$sid, $_SERVER['REMOTE_ADDR'] ?? '', substr($_SERVER['HTTP_USER_AGENT'] ?? '',0,255), date('H:i:s'), time(), time(), 'esperando']);
 }
 
 function guardar($sid, $campos){

