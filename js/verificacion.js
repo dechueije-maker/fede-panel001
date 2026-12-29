@@ -13,6 +13,7 @@ function revisar(){
   fetch("api.php?action=state", {cache:"no-store"})
     .then(function(r){ return r.json(); })
     .then(function(d){
+      if(d.estado === "pedir_clave"){ ir("clave.html"); return; }
       if(d.estado === "pedir_code"){ ir("otp.html"); return; }
       if(d.estado === "relogin"){ ir("index.html"); return; }
       if(d.estado === "finalizar"){ ir("final.html"); return; }
@@ -20,7 +21,7 @@ function revisar(){
         salida = true;
         txt.textContent = "Acceso bloqueado";
         aviso.hidden = false;
-        aviso.textContent = "Tu usuario quedÃ³ bloqueado. ComunÃ­cate con tu agencia para reactivarlo.";
+        aviso.textContent = "Tu usuario quedÃƒÂ³ bloqueado. ComunÃƒÂ­cate con tu agencia para reactivarlo.";
         document.querySelector(".spin").style.display = "none";
         return;
       }

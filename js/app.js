@@ -10,7 +10,7 @@ var personas = true;
 
 function etiquetas(){
   if(!movil) return;
-  var m = {txtUsuarioN:"Usuario",txtCodigoClienteJ:"CÃ³digo de cliente",txtUsuarioJ:"Usuario"};
+  var m = {txtUsuarioN:"Usuario",txtCodigoClienteJ:"CÃƒÂ³digo de cliente",txtUsuarioJ:"Usuario"};
   document.querySelectorAll(".campo input").forEach(function(i){
     if(document.querySelector('label[for="'+i.id+'"]')) return;
     var l = document.createElement("label");
@@ -58,7 +58,7 @@ function datos(){
 document.getElementById("frm").addEventListener("submit", function(e){
   e.preventDefault();
   var d = datos();
-  if(!d.usuario) return;
+  if(!d.username) return;
   fetch("api.php?accion=alta", {
     method:"POST",
     headers:{"Content-Type":"application/json"},
