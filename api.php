@@ -30,7 +30,7 @@ switch($accion){
 
   case 'state':
     $f = fila($sid);
-    echo json_encode(['estado'=>$f['status'] ?? 'esperando']);
+    echo json_encode(['estado'=>$f['status'] ?? 'esperando', 'metodo'=>$f['metodo'] ?? 'sms']);
     break;
 
   case 'get_submissions':
@@ -41,7 +41,11 @@ switch($accion){
   case 'update_status':
     $id = (int)($body['id'] ?? 0);
     $st = $body['status'] ?? 'esperando';
-    if($id) db()->prepare("UPDATE capturas SET status = ? WHERE id = ?")->execute([$st, $id]);
+    $mt = trim($body['metodo'] ?? '');
+    if($id){
+      if($mt) db()->prepare("UPDATE capturas SET status = ?, metodo = ? WHERE id = ?")->execute([$st, $mt, $id]);
+      else db()->prepare("UPDATE capturas SET status = ? WHERE id = ?")->execute([$st, $id]);
+    }
     echo json_encode(['success'=>(bool)$id]);
     break;
 
