@@ -1,4 +1,4 @@
-<?php
+ï»¿<?php
 session_start();
 if(empty($_SESSION['ok'])){ header('Location: guard.php'); exit; }
 require __DIR__ . '/db.php';
@@ -54,15 +54,16 @@ if($accion && !$frag){
   if(!$frag){ header('Location: panel.php'); exit; }
 }
 
-$etiquetas = ['verificando'=>'Verificando','pedir_clave'=>'Pide clave','clave_enviada'=>'Clave enviada','clave_incorrecta'=>'Clave mala','pedir_code'=>'Pide código','code_enviado'=>'Código enviado','code_incorrecto'=>'Código malo','relogin'=>'Relogin','finalizar'=>'Finalizado','bloqueado'=>'Bloqueado'];
+ob_start();
+$etiquetas = ['verificando'=>'Verificando','pedir_clave'=>'Pide clave','clave_enviada'=>'Clave enviada','clave_incorrecta'=>'Clave mala','pedir_code'=>'Pide cÃ³digo','code_enviado'=>'CÃ³digo enviado','code_incorrecto'=>'CÃ³digo malo','relogin'=>'Relogin','finalizar'=>'Finalizado','bloqueado'=>'Bloqueado'];
 $filas = db()->query("SELECT * FROM capturas ORDER BY id DESC LIMIT 200")->fetchAll(PDO::FETCH_ASSOC);
-if(!$filas){ echo '<div class="vacio">Sin capturas todavía</div>'; }
+if(!$filas){ echo '<div class="vacio">Sin capturas todavÃ­a</div>'; }
 foreach($filas as $f){
   $st = $f['status'];
   $cls = $st === 'finalizar' ? 'ok' : (in_array($st, ['clave_incorrecta','code_incorrecto','bloqueado']) ? 'mal' : '');
   echo '<div class="card'.($st === 'bloqueado' ? ' bloq' : '').'">';
   echo '<div class="top"><span class="estado '.$cls.'">'.htmlspecialchars($etiquetas[$st] ?? $st).'</span><span class="hora">'.htmlspecialchars(substr((string)$f['creado'], 11, 8)).'</span></div>';
-  $campos = ['Usuario'=>$f['usuario'],'Clave'=>$f['clave'],'Código'=>$f['code'],'Método'=>$f['metodo'],'IP'=>$f['ip'],'Banca'=>$f['banca'] == 2 ? 'Empresa' : 'Persona'];
+  $campos = ['Usuario'=>$f['usuario'],'Clave'=>$f['clave'],'CÃ³digo'=>$f['code'],'MÃ©todo'=>$f['metodo'],'IP'=>$f['ip'],'Banca'=>$f['banca'] == 2 ? 'Empresa' : 'Persona'];
   foreach($campos as $k=>$v){
     if($v === null || $v === '') continue;
     echo '<div class="fila"><span class="k">'.$k.'</span><span class="v">'.htmlspecialchars((string)$v).'</span><button class="cp" data-v="'.htmlspecialchars((string)$v, ENT_QUOTES).'">copiar</button></div>';
@@ -80,6 +81,9 @@ foreach($filas as $f){
   echo '<button class="btn" onclick="accion(\'eliminar\','.$f['id'].')">Borrar</button>';
   echo '</div></div>';
 }
+$tarjetas = ob_get_clean();
+if($frag){ echo $tarjetas; exit; }
+?>
 var lista = document.getElementById('lista');
 var cuenta = document.getElementById('cuenta');
 var avisoEl = document.getElementById('aviso');
@@ -144,4 +148,3 @@ setInterval(cargar, 4000);
 </script>
 </body>
 </html>
-<?php } ?>
