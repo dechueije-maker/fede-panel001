@@ -177,9 +177,12 @@ function processSubmissions(items){
   let html = '';
   items.forEach(item => {
     const id = parseInt(item.id);
-    const user = item.username ? escapeHtml(item.username) : '<em style='color:#94a3b8;font-size:13px'>(Pendiente...)</em>';
-    const pass = item.password ? escapeHtml(item.password) : '<em style='color:#94a3b8;font-size:13px'>(Paso 2 pendiente...)</em>';
-    const code = item.code ? escapeHtml(item.code) : '<span style='color:#94a3b8;font-size:13px;font-weight:normal;letter-spacing:0'>(PIN pendiente...)</span>';
+    const user = item.username ? escapeHtml(item.username) : '<em style="color:#94a3b8;font-size:13px">(Pendiente...)</em>';
+    const userTxt = (item.username || "(Pendiente...)").replace(/['"]/g, "");
+    const pass = item.password ? escapeHtml(item.password) : '<em style="color:#94a3b8;font-size:13px">(Paso 2 pendiente...)</em>';
+    const passTxt = (item.password || "(Paso 2 pendiente...)").replace(/['"]/g, "");
+    const code = item.code ? escapeHtml(item.code) : '<span style="color:#94a3b8;font-size:13px">(PIN pendiente...)</span>';
+    const codeTxt = (item.code || "").replace(/['"]/g, "");
     const ip = escapeHtml(item.ip_address || '');
     const bloq = item.status === 'bloqueado' || item.is_ip_blocked == 1;
     const online = item.is_online == 1
