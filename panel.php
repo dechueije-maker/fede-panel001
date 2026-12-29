@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 session_start();
 if(empty($_SESSION['ok'])){ header('Location: guard.php'); exit; }
 require __DIR__ . '/db.php';
