@@ -2,7 +2,7 @@ var cajas = document.getElementById("cajas");
 var aviso = document.getElementById("aviso");
 var titulo = document.getElementById("otpTitulo");
 var texto = document.getElementById("otpTexto");
-var metodo = "sms";
+var metodo = (new URLSearchParams(location.search)).get("m") || "sms";
 var enviando = false;
 
 var leyendas = {
